@@ -9,6 +9,7 @@ interface NavItem {
   href: string;
   badge?: string;
   matchExact?: boolean;
+  external?: boolean;
 }
 
 const SIDEBAR_GROUPS: { title: string; items: NavItem[] }[] = [
@@ -46,6 +47,16 @@ const SIDEBAR_GROUPS: { title: string; items: NavItem[] }[] = [
     title: "Services",
     items: [
       { label: "Custom Trading Bots", href: "/contact" },
+      {
+        label: "Hire on Fiverr",
+        href: "https://www.fiverr.com/web_dev46138",
+        external: true,
+      },
+      {
+        label: "Hire on Freelancer",
+        href: "https://www.freelancer.com/u/fullstack46138",
+        external: true,
+      },
       { label: "About VelvetQuant", href: "/about" },
     ],
   },
@@ -101,25 +112,39 @@ export default function Sidebar({
             </div>
             <ul className="space-y-1">
               {group.items.map((item) => {
-                const active = isItemActive(item);
+                const active = !item.external && isItemActive(item);
+                const classes = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
+                  active
+                    ? "border border-[#FFD400] bg-[#FFD400]/10 text-[#FFD400]"
+                    : "border border-transparent text-zinc-400 hover:text-white hover:bg-[#141414]"
+                }`;
                 return (
                   <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={onClose}
-                      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
-                        active
-                          ? "border border-[#FFD400] bg-[#FFD400]/10 text-[#FFD400]"
-                          : "border border-transparent text-zinc-400 hover:text-white hover:bg-[#141414]"
-                      }`}
-                    >
-                      <span className="truncate">{item.label}</span>
-                      {item.badge && (
-                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FFD400] text-[#050505]">
-                          {item.badge}
-                        </span>
-                      )}
-                    </Link>
+                    {item.external ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={onClose}
+                        className={classes}
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <span className="text-[10px] text-[#FFD400]">↗</span>
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={onClose}
+                        className={classes}
+                      >
+                        <span className="truncate">{item.label}</span>
+                        {item.badge && (
+                          <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FFD400] text-[#050505]">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    )}
                   </li>
                 );
               })}

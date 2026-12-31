@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import FreelanceTrustCards from "@/components/FreelanceTrustCards";
 import PropFirmConsistencyCalculator from "@/components/PropFirmConsistencyCalculator";
 import FaqAccordion from "@/components/FaqAccordion";
 import SeoContentCard from "@/components/SeoContentCard";
@@ -16,15 +17,15 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-14">
-      {/* Hero: Huge bold 3-line heading, one word in yellow pill, subtext, white CTA with FREE yellow badge, stats row */}
-      <section className="text-center max-w-3xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-8">
+      {/* Hero: Huge bold 3-line heading, one word in yellow pill, subtext, white CTA with FREE yellow badge */}
+      <section className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111111] border border-[#222222] text-xs font-medium text-zinc-300">
           <span className="w-2 h-2 rounded-full bg-[#FFD400]" />
           Binary, Forex & Prop Firm Quantitative Suite
         </div>
 
-        <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
           Quantify Every
           <br />
           Prop Firm{" "}
@@ -35,15 +36,15 @@ export default function HomePage() {
           Before You Trade.
         </h1>
 
-        <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           Instant browser-based risk calculators for funded evaluations, binary
           expectancy, and automated trading bots—built for disciplined traders.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <a
             href="#calculator"
-            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-[#050505] font-display font-bold text-sm hover:bg-zinc-200 transition-colors shadow-lg"
+            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white text-[#050505] font-display font-bold text-sm hover:bg-zinc-200 transition-colors shadow-lg"
           >
             <span>Launch Consistency Calculator</span>
             <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-[#FFD400] text-[#050505]">
@@ -52,32 +53,35 @@ export default function HomePage() {
           </a>
           <Link
             href="/contact"
-            className="inline-flex items-center px-6 py-3.5 rounded-xl bg-[#111111] border border-[#262626] text-white font-display font-semibold text-sm hover:border-[#FFD400] transition-colors"
+            className="inline-flex items-center px-5 py-3 rounded-xl bg-[#111111] border border-[#262626] text-white font-display font-semibold text-sm hover:border-[#FFD400] transition-colors"
           >
             Commission Trading Bot →
           </Link>
         </div>
-
-        {/* Stats Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6">
-          <div className="bg-[#111111] border border-[#222222] rounded-xl p-4">
-            <div className="font-mono text-xl font-bold text-[#FFD400]">100%</div>
-            <div className="text-xs text-zinc-400 mt-1">Free Browser Tools</div>
-          </div>
-          <div className="bg-[#111111] border border-[#222222] rounded-xl p-4">
-            <div className="font-mono text-xl font-bold text-white">20%–50%</div>
-            <div className="text-xs text-zinc-400 mt-1">Prop Rule Presets</div>
-          </div>
-          <div className="bg-[#111111] border border-[#222222] rounded-xl p-4">
-            <div className="font-mono text-xl font-bold text-white">MT4 / MT5</div>
-            <div className="text-xs text-zinc-400 mt-1">Custom Bot Ready</div>
-          </div>
-          <div className="bg-[#111111] border border-[#222222] rounded-xl p-4">
-            <div className="font-mono text-xl font-bold text-[#FFD400]">0ms</div>
-            <div className="text-xs text-zinc-400 mt-1">Instant Calculation</div>
-          </div>
-        </div>
       </section>
+
+      {/* Freelance Trust Section: Directly below Hero CTA, above tool */}
+      <FreelanceTrustCards />
+
+      {/* Stats Row */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="bg-[#111111] border border-[#222222] rounded-xl p-4 text-center">
+          <div className="font-mono text-xl font-bold text-[#FFD400]">100%</div>
+          <div className="text-xs text-zinc-400 mt-1">Free Browser Tools</div>
+        </div>
+        <div className="bg-[#111111] border border-[#222222] rounded-xl p-4 text-center">
+          <div className="font-mono text-xl font-bold text-white">20%–50%</div>
+          <div className="text-xs text-zinc-400 mt-1">Prop Rule Presets</div>
+        </div>
+        <div className="bg-[#111111] border border-[#222222] rounded-xl p-4 text-center">
+          <div className="font-mono text-xl font-bold text-white">MT4 / MT5</div>
+          <div className="text-xs text-zinc-400 mt-1">Custom Bot Ready</div>
+        </div>
+        <div className="bg-[#111111] border border-[#222222] rounded-xl p-4 text-center">
+          <div className="font-mono text-xl font-bold text-[#FFD400]">0ms</div>
+          <div className="text-xs text-zinc-400 mt-1">Instant Calculation</div>
+        </div>
+      </div>
 
       {/* Big Dark Tool Card Center */}
       <PropFirmConsistencyCalculator />

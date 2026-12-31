@@ -75,6 +75,26 @@ export default function Footer() {
                   Custom Bot Development
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://www.fiverr.com/web_dev46138"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#FFD400] transition-colors"
+                >
+                  Hire on Fiverr ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.freelancer.com/u/fullstack46138"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#FFD400] transition-colors"
+                >
+                  Hire on Freelancer ↗
+                </a>
+              </li>
             </ul>
           </div>
 
