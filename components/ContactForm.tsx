@@ -17,18 +17,18 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center space-y-2">
-        <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto font-bold">
+      <div className="bg-[#0A0A0A] border border-[#FFD400]/50 rounded-xl p-6 text-center space-y-2">
+        <div className="w-10 h-10 rounded-full bg-[#FFD400] text-[#050505] flex items-center justify-center mx-auto font-bold">
           ✓
         </div>
-        <h3 className="font-display font-bold text-[#0B1426] text-lg">
+        <h3 className="font-display font-bold text-white text-lg">
           Inquiry Prepared
         </h3>
-        <p className="text-sm text-slate-600 max-w-md mx-auto">
+        <p className="text-sm text-zinc-400 max-w-md mx-auto">
           Thank you, {name}. You can also reach us directly at{" "}
           <a
             href="mailto:hello@velvetquant.com"
-            className="font-semibold text-emerald-700 underline"
+            className="font-semibold text-[#FFD400] underline"
           >
             hello@velvetquant.com
           </a>{" "}
@@ -40,7 +40,7 @@ export default function ContactForm() {
             setSubmitted(false);
             setMessage("");
           }}
-          className="mt-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#0B1426] text-white"
+          className="mt-2 px-4 py-2 rounded-lg text-xs font-bold bg-[#FFD400] text-[#050505]"
         >
           Send Another Message
         </button>
@@ -54,7 +54,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-sm font-semibold text-[#0B1426] mb-1"
+            className="block text-sm font-semibold text-white mb-1"
           >
             Name
           </label>
@@ -65,13 +65,13 @@ export default function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-[#0B1426] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#262626] bg-[#0A0A0A] text-sm text-white focus:outline-none focus:border-[#FFD400]"
           />
         </div>
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-sm font-semibold text-[#0B1426] mb-1"
+            className="block text-sm font-semibold text-white mb-1"
           >
             Email
           </label>
@@ -82,7 +82,7 @@ export default function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-[#0B1426] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#262626] bg-[#0A0A0A] text-sm text-white focus:outline-none focus:border-[#FFD400]"
           />
         </div>
       </div>
@@ -90,7 +90,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="contact-service"
-          className="block text-sm font-semibold text-[#0B1426] mb-1"
+          className="block text-sm font-semibold text-white mb-1"
         >
           What are you looking for?
         </label>
@@ -98,11 +98,17 @@ export default function ContactForm() {
           id="contact-service"
           value={service}
           onChange={(e) => setService(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-[#0B1426] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-[#262626] bg-[#0A0A0A] text-sm text-white focus:outline-none focus:border-[#FFD400]"
         >
-          <option value="Custom Trading Bot">Custom Trading Bot (Forex / Binary)</option>
-          <option value="Algorithmic Strategy">Algorithmic Strategy & Backtesting</option>
-          <option value="Manual Trading Consulting">Manual Trading & Risk Consulting</option>
+          <option value="Custom Trading Bot">
+            Custom Trading Bot (Forex / Binary)
+          </option>
+          <option value="Algorithmic Strategy">
+            Algorithmic Strategy & Backtesting
+          </option>
+          <option value="Manual Trading Consulting">
+            Manual Trading & Risk Consulting
+          </option>
           <option value="Tool Request">New Calculator / Tool Request</option>
         </select>
       </div>
@@ -110,7 +116,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="contact-message"
-          className="block text-sm font-semibold text-[#0B1426] mb-1"
+          className="block text-sm font-semibold text-white mb-1"
         >
           Project Details
         </label>
@@ -121,15 +127,15 @@ export default function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us about your market (Forex, Binary, Prop Firm), platform (MT4/MT5/API), and goals..."
-          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-[#0B1426] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-[#262626] bg-[#0A0A0A] text-sm text-white focus:outline-none focus:border-[#FFD400]"
         />
       </div>
 
       <button
         type="submit"
-        className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm"
+        className="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-bold bg-[#FFD400] hover:bg-[#FFE033] text-[#050505] transition-colors"
       >
-        Send Inquiry
+        Send Inquiry →
       </button>
     </form>
   );

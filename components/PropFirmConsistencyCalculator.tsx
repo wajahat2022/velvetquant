@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, FormEvent } from "react";
 
 const CONSISTENCY_PRESETS = [20, 25, 30, 40, 50];
 
@@ -18,6 +18,7 @@ export default function PropFirmConsistencyCalculator() {
   const [totalProfitInput, setTotalProfitInput] = useState<string>("5000");
   const [biggestDayInput, setBiggestDayInput] = useState<string>("1200");
   const [consistencyInput, setConsistencyInput] = useState<string>("30");
+  const [pulseKey, setPulseKey] = useState<number>(0);
 
   const result = useMemo(() => {
     const totalProfit = parseFloat(totalProfitInput);
@@ -66,19 +67,28 @@ export default function PropFirmConsistencyCalculator() {
     setTotalProfitInput(total);
     setBiggestDayInput(biggest);
     setConsistencyInput(pct);
+    setPulseKey((k) => k + 1);
+  };
+
+  const handleCalculate = (e: FormEvent) => {
+    e.preventDefault();
+    setPulseKey((k) => k + 1);
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-      {/* Tool Header Bar */}
-      <div className="bg-[#0B1426] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div
+      id="calculator"
+      className="bg-[#111111] border border-[#222222] rounded-2xl overflow-hidden shadow-2xl"
+    >
+      {/* Card Header */}
+      <div className="px-6 py-4 border-b border-[#222222] flex flex-wrap items-center justify-between gap-3 bg-[#0D0D0D]">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              Live Tool
+            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#FFD400] text-[#050505]">
+              LIVE TOOL
             </span>
-            <span className="text-xs text-slate-400 font-mono">
-              PROP-FIRM-RISK-01
+            <span className="text-xs text-zinc-500 font-mono">
+              PROP-FIRM-CONSISTENCY
             </span>
           </div>
           <h2 className="font-display text-lg sm:text-xl font-bold text-white mt-1">
@@ -90,33 +100,33 @@ export default function PropFirmConsistencyCalculator() {
           <button
             type="button"
             onClick={() => applyExample("5000", "1200", "30")}
-            className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition-colors"
+            className="px-3 py-1.5 rounded-lg border border-[#262626] bg-[#161616] text-zinc-300 hover:border-[#FFD400] hover:text-white transition-colors"
           >
             Pass Example
           </button>
           <button
             type="button"
             onClick={() => applyExample("5000", "2100", "30")}
-            className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition-colors"
+            className="px-3 py-1.5 rounded-lg border border-[#262626] bg-[#161616] text-zinc-300 hover:border-[#FFD400] hover:text-white transition-colors"
           >
             Fail Example
           </button>
         </div>
       </div>
 
-      {/* Main Calculator Body */}
+      {/* Main Workspace */}
       <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Inputs Column */}
-        <div className="lg:col-span-6 space-y-5">
+        {/* Inputs */}
+        <form onSubmit={handleCalculate} className="lg:col-span-6 space-y-5">
           <div>
             <label
               htmlFor="total-profit"
-              className="block text-sm font-semibold text-[#0B1426] mb-1.5"
+              className="block text-sm font-semibold text-white mb-1.5"
             >
               Total Profit ($)
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-sm">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 font-mono text-sm">
                 $
               </span>
               <input
@@ -127,23 +137,23 @@ export default function PropFirmConsistencyCalculator() {
                 value={totalProfitInput}
                 onChange={(e) => setTotalProfitInput(e.target.value)}
                 placeholder="5000"
-                className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-[#0B1426] font-mono text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:bg-white transition-all"
+                className="w-full pl-8 pr-4 py-3 rounded-xl border border-[#262626] bg-[#0A0A0A] text-white font-mono text-base focus:outline-none focus:border-[#FFD400] transition-colors"
               />
             </div>
-            <p className="text-xs text-slate-500 mt-1">
-              Total realized profit across the evaluation or payout period.
+            <p className="text-xs text-zinc-500 mt-1">
+              Total realized profit across your evaluation or payout cycle.
             </p>
           </div>
 
           <div>
             <label
               htmlFor="biggest-day-profit"
-              className="block text-sm font-semibold text-[#0B1426] mb-1.5"
+              className="block text-sm font-semibold text-white mb-1.5"
             >
               Biggest Day Profit ($)
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-sm">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 font-mono text-sm">
                 $
               </span>
               <input
@@ -154,11 +164,11 @@ export default function PropFirmConsistencyCalculator() {
                 value={biggestDayInput}
                 onChange={(e) => setBiggestDayInput(e.target.value)}
                 placeholder="1200"
-                className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-[#0B1426] font-mono text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:bg-white transition-all"
+                className="w-full pl-8 pr-4 py-3 rounded-xl border border-[#262626] bg-[#0A0A0A] text-white font-mono text-base focus:outline-none focus:border-[#FFD400] transition-colors"
               />
             </div>
-            <p className="text-xs text-slate-500 mt-1">
-              Profit from your single highest-earning trading day.
+            <p className="text-xs text-zinc-500 mt-1">
+              Highest single-day profit recorded in the period.
             </p>
           </div>
 
@@ -166,12 +176,12 @@ export default function PropFirmConsistencyCalculator() {
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="consistency-pct"
-                className="block text-sm font-semibold text-[#0B1426]"
+                className="block text-sm font-semibold text-white"
               >
-                Consistency Rule (%)
+                Consistency %
               </label>
-              <span className="text-xs text-slate-500 font-mono">
-                Max single-day share
+              <span className="text-xs text-zinc-500 font-mono">
+                Max single-day rule
               </span>
             </div>
             <div className="relative">
@@ -184,9 +194,9 @@ export default function PropFirmConsistencyCalculator() {
                 value={consistencyInput}
                 onChange={(e) => setConsistencyInput(e.target.value)}
                 placeholder="30"
-                className="w-full pl-4 pr-9 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-[#0B1426] font-mono text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:bg-white transition-all"
+                className="w-full pl-4 pr-9 py-3 rounded-xl border border-[#262626] bg-[#0A0A0A] text-white font-mono text-base focus:outline-none focus:border-[#FFD400] transition-colors"
               />
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-sm">
+              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 font-mono text-sm">
                 %
               </span>
             </div>
@@ -199,10 +209,10 @@ export default function PropFirmConsistencyCalculator() {
                     key={preset}
                     type="button"
                     onClick={() => setConsistencyInput(String(preset))}
-                    className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition-colors ${
+                    className={`px-3 py-1 rounded-lg text-xs font-mono font-bold border transition-colors ${
                       active
-                        ? "bg-[#0B1426] text-white border-[#0B1426]"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-500 hover:text-emerald-700"
+                        ? "bg-[#FFD400] text-[#050505] border-[#FFD400]"
+                        : "bg-[#0A0A0A] text-zinc-400 border-[#262626] hover:border-[#FFD400] hover:text-white"
                     }`}
                   >
                     {preset}%
@@ -211,44 +221,54 @@ export default function PropFirmConsistencyCalculator() {
               })}
             </div>
           </div>
-        </div>
 
-        {/* Output Column */}
-        <div className="lg:col-span-6 flex flex-col justify-between bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6">
+          <button
+            type="submit"
+            className="w-full py-3.5 px-5 rounded-xl font-display font-bold text-sm bg-[#FFD400] text-[#050505] hover:bg-[#FFE033] transition-colors shadow-lg"
+          >
+            Calculate Consistency →
+          </button>
+        </form>
+
+        {/* Output Panel */}
+        <div
+          key={pulseKey}
+          className="lg:col-span-6 bg-[#0A0A0A] border border-[#222222] rounded-xl p-5 sm:p-6 flex flex-col justify-between"
+        >
           {!result.isValid ? (
             <div className="h-full flex items-center justify-center text-center p-4">
-              <p className="text-sm text-slate-600">{result.message}</p>
+              <p className="text-sm text-zinc-400">{result.message}</p>
             </div>
           ) : (
             <div className="space-y-5">
-              {/* Pass / Fail Banner */}
+              {/* Pass / Fail Status */}
               <div
                 className={`rounded-xl p-4 border flex items-center justify-between gap-4 ${
                   result.passed
-                    ? "bg-emerald-50 border-emerald-200"
-                    : "bg-rose-50 border-rose-200"
+                    ? "bg-emerald-500/10 border-emerald-500/40"
+                    : "bg-rose-500/10 border-rose-500/40"
                 }`}
               >
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    Consistency Status
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    Consistency Verdict
                   </span>
-                  <div className="flex items-center gap-2 mt-0.5">
+                  <div className="flex items-center gap-2.5 mt-0.5">
                     <span
                       className={`font-display text-2xl font-bold ${
-                        result.passed ? "text-emerald-700" : "text-rose-700"
+                        result.passed ? "text-emerald-400" : "text-rose-400"
                       }`}
                     >
                       {result.passed ? "PASS" : "FAIL"}
                     </span>
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                      className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold ${
                         result.passed
-                          ? "bg-emerald-600 text-white"
-                          : "bg-rose-600 text-white"
+                          ? "bg-emerald-500 text-[#050505]"
+                          : "bg-rose-500 text-white"
                       }`}
                     >
-                      {result.actualSharePct.toFixed(2)}% of total
+                      {result.actualSharePct.toFixed(2)}%
                     </span>
                   </div>
                 </div>
@@ -256,8 +276,8 @@ export default function PropFirmConsistencyCalculator() {
                 <div
                   className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg shrink-0 ${
                     result.passed
-                      ? "bg-emerald-600 text-white"
-                      : "bg-rose-600 text-white"
+                      ? "bg-emerald-500 text-[#050505]"
+                      : "bg-rose-500 text-white"
                   }`}
                   aria-hidden="true"
                 >
@@ -265,33 +285,31 @@ export default function PropFirmConsistencyCalculator() {
                 </div>
               </div>
 
-              {/* Key Output Metrics */}
+              {/* Metrics */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="bg-white border border-slate-200 rounded-xl p-4">
-                  <div className="text-xs font-medium text-slate-500">
-                    Max Allowed Day
-                  </div>
-                  <div className="font-mono text-xl font-bold text-[#0B1426] mt-1">
+                <div className="bg-[#111111] border border-[#222222] rounded-xl p-4">
+                  <div className="text-xs text-zinc-400">Max Allowed Day</div>
+                  <div className="font-mono text-xl font-bold text-[#FFD400] mt-1">
                     {formatCurrency(result.maxAllowedDay)}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1">
+                  <div className="text-[11px] text-zinc-500 mt-1">
                     {result.consistencyPct}% of{" "}
                     {formatCurrency(result.totalProfit)}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-xl p-4">
-                  <div className="text-xs font-medium text-slate-500">
+                <div className="bg-[#111111] border border-[#222222] rounded-xl p-4">
+                  <div className="text-xs text-zinc-400">
                     {result.passed ? "Remaining Buffer" : "Over Limit By"}
                   </div>
                   <div
                     className={`font-mono text-xl font-bold mt-1 ${
-                      result.passed ? "text-emerald-600" : "text-rose-600"
+                      result.passed ? "text-emerald-400" : "text-rose-400"
                     }`}
                   >
                     {formatCurrency(result.difference)}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1">
+                  <div className="text-[11px] text-zinc-500 mt-1">
                     {result.passed
                       ? "Room under daily cap"
                       : "Exceeds max allowed day"}
@@ -301,16 +319,16 @@ export default function PropFirmConsistencyCalculator() {
 
               {/* Progress Bar */}
               <div>
-                <div className="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+                <div className="flex justify-between text-xs text-zinc-400 mb-1.5">
                   <span>
                     Biggest Day Share ({result.actualSharePct.toFixed(1)}%)
                   </span>
                   <span>Limit: {result.consistencyPct}%</span>
                 </div>
-                <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden relative">
+                <div className="w-full h-2.5 bg-[#1A1A1A] rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
-                      result.passed ? "bg-emerald-500" : "bg-rose-500"
+                      result.passed ? "bg-[#FFD400]" : "bg-rose-500"
                     }`}
                     style={{
                       width: `${Math.min(100, Math.max(0, result.actualSharePct))}%`,
@@ -319,32 +337,31 @@ export default function PropFirmConsistencyCalculator() {
                 </div>
               </div>
 
-              {/* Actionable Recovery / Guidance */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 text-xs text-slate-600 leading-relaxed">
+              {/* Guidance */}
+              <div className="bg-[#111111] border border-[#222222] rounded-xl p-4 text-xs text-zinc-300 leading-relaxed">
                 {result.passed ? (
                   <p>
-                    <strong className="text-[#0B1426]">Compliant:</strong> Your
-                    biggest day ({formatCurrency(result.biggestDay)}) is within
-                    the{" "}
-                    <strong className="text-[#0B1426]">
+                    <strong className="text-emerald-400">Compliant:</strong> Your
+                    biggest day ({formatCurrency(result.biggestDay)}) stays
+                    within the{" "}
+                    <strong className="text-white">
                       {formatCurrency(result.maxAllowedDay)}
                     </strong>{" "}
-                    daily cap. Keep daily gains balanced to maintain payout
-                    eligibility.
+                    daily cap.
                   </p>
                 ) : (
                   <p>
-                    <strong className="text-rose-700">Action Needed:</strong>{" "}
+                    <strong className="text-rose-400">Recovery Target:</strong>{" "}
                     With a{" "}
-                    <strong className="text-[#0B1426]">
+                    <strong className="text-white">
                       {formatCurrency(result.biggestDay)}
                     </strong>{" "}
-                    day under a {result.consistencyPct}% rule, you need{" "}
-                    <strong className="text-[#0B1426]">
+                    day at {result.consistencyPct}%, you need{" "}
+                    <strong className="text-[#FFD400]">
                       {formatCurrency(result.requiredTotalProfit)}
                     </strong>{" "}
-                    in total profit (
-                    <strong className="text-emerald-700">
+                    total profit (
+                    <strong className="text-white">
                       +{formatCurrency(result.additionalProfitNeeded)} more
                     </strong>
                     ) to pass.

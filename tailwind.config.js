@@ -21,19 +21,9 @@ module.exports = {
         mono: ["var(--font-ibm-plex-mono)", "IBM Plex Mono", "monospace"],
       },
       colors: {
-        navy: {
-          950: "#070D19",
-          900: "#0B1426",
-          800: "#111E38",
-          700: "#1B2B4B",
-        },
-        quant: {
-          50: "#ECFDF5",
-          100: "#D1FAE5",
-          500: "#10B981",
-          600: "#059669",
-          700: "#047857",
-        },
+        obsidian: "#050505",
+        card: "#111111",
+        volt: "#FFD400",
       },
     },
   },

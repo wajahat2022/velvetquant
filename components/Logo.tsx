@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function Logo({ size = 32 }: { size?: number }) {
+export default function Logo({ size = 30 }: { size?: number }) {
   return (
     <Link
       href="/"
@@ -16,25 +16,32 @@ export default function Logo({ size = 32 }: { size?: number }) {
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="36" height="36" rx="9" fill="#0B1426" />
+        <rect
+          width="36"
+          height="36"
+          rx="8"
+          fill="#111111"
+          stroke="#262626"
+          strokeWidth="1.5"
+        />
         <path
           d="M9 24L14.5 16.5L19.5 20.5L27 11"
-          stroke="#10B981"
+          stroke="#FFD400"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="27" cy="11" r="2.5" fill="#10B981" />
+        <circle cx="27" cy="11" r="2.5" fill="#FFD400" />
         <path
           d="M9 27H27"
-          stroke="#334155"
+          stroke="#333333"
           strokeWidth="1.5"
           strokeLinecap="round"
         />
       </svg>
-      <span className="font-display font-bold text-xl tracking-tight leading-none select-none">
-        <span className="text-[#0B1426]">Velvet</span>
-        <span className="text-[#059669]">Quant</span>
+      <span className="font-display font-bold text-lg tracking-tight leading-none select-none">
+        <span className="text-white">Velvet</span>
+        <span className="text-[#FFD400]">Quant</span>
       </span>
     </Link>
   );

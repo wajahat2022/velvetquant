@@ -6,8 +6,7 @@ import {
   Public_Sans,
   IBM_Plex_Mono,
 } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import AppShell from "@/components/AppShell";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 
 const inter = Inter({
@@ -79,12 +78,10 @@ export default function RootLayout({
       className={`${inter.variable} ${bricolageGrotesque.variable} ${publicSans.variable} ${ibmPlexMono.variable}`}
     >
       <body
-        className={`${publicSans.className} bg-[#F8FAFC] text-[#0B1426] min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-emerald-500/20 selection:text-[#0B1426]`}
+        className={`${publicSans.className} bg-[#050505] text-white min-h-screen antialiased overflow-x-hidden selection:bg-[#FFD400] selection:text-[#050505]`}
       >
         <ScrollProgressBar />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

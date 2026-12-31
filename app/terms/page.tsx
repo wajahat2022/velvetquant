@@ -11,19 +11,19 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-10 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6">
-        <header className="border-b border-slate-100 pb-4">
-          <h1 className="font-display text-3xl font-bold text-[#0B1426]">
+    <div className="max-w-3xl mx-auto px-4 sm:px-8 py-10">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 sm:p-10 space-y-6">
+        <header className="border-b border-[#222222] pb-4">
+          <h1 className="font-display text-3xl font-bold text-white">
             Terms of Service
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-zinc-500 mt-1">
             Effective Date: January 1, 2027 • VelvetQuant (velvetquant.com)
           </p>
         </header>
 
-        <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
-          <h2 className="font-display font-bold text-[#0B1426] text-lg">
+        <section className="space-y-2 text-sm text-zinc-400 leading-relaxed">
+          <h2 className="font-display font-bold text-white text-lg">
             1. Educational & Analytical Purpose
           </h2>
           <p>
@@ -33,8 +33,8 @@ export default function TermsPage() {
           </p>
         </section>
 
-        <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
-          <h2 className="font-display font-bold text-[#0B1426] text-lg">
+        <section className="space-y-2 text-sm text-zinc-400 leading-relaxed">
+          <h2 className="font-display font-bold text-white text-lg">
             2. Trading Risk Disclaimer
           </h2>
           <p>
@@ -45,8 +45,8 @@ export default function TermsPage() {
           </p>
         </section>
 
-        <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
-          <h2 className="font-display font-bold text-[#0B1426] text-lg">
+        <section className="space-y-2 text-sm text-zinc-400 leading-relaxed">
+          <h2 className="font-display font-bold text-white text-lg">
             3. Accuracy of Calculations
           </h2>
           <p>
